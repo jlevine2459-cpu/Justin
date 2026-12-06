@@ -1,6 +1,9 @@
-import pandas as pd,numpy as np,json
-W='/tmp/claude-0/-home-user-Justin/bd92ee02-4857-5c71-ab61-ff408eafe9a7/scratchpad/model/'
-B=pd.read_pickle('bt.pkl'); H=pd.read_pickle(W+'hist.pkl'); H=H[H.season<2026]
+"""Score every game with each method. Needs work/bt.pkl (build_bt.py) and work/hist.pkl (src/hist.py)."""
+import sys,pandas as pd,numpy as np
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent/'src'))
+from paths import WORK
+B=pd.read_pickle(WORK/'bt.pkl'); H=pd.read_pickle(WORK/'hist.pkl'); H=H[H.season<2026]
 margins=np.arange(-70,71)
 def novig(a,b):
     f=lambda x: -x/(-x+100) if x<0 else 100/(x+100); ia,ib=f(a),f(b); return ia/(ia+ib)
@@ -31,4 +34,4 @@ for _,r in B.iterrows():
     my_lock = 0.5*book_close+0.5*r.k_p_home+roaddog_adj(r)
     out.append(dict(my_snap=my_snap,cg_method_lock=cgm_close,book_lock=book_close,my_lock=my_lock,kalshi_lock=r.k_p_home))
 B=pd.concat([B,pd.DataFrame(out,index=B.index)],axis=1)
-B.to_pickle('bt_scored.pkl')
+B.to_pickle(WORK/'bt_scored.pkl')

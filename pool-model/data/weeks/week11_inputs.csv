@@ -1,0 +1,13 @@
+week,game,away,home,fav,pool_line,fav_market_spread,total,home_juice,away_juice,kalshi_mid,poly_mid,neutral,kickoff
+11,MIA at BUF,MIA,BUF,BUF,16.5,16.5,44.5,-105,-114,0.495,0.495,False,Sunday 13:00
+11,BAL at CAR,BAL,CAR,CAR,2.5,3.0,44.5,100,-120,0.515,0.515,False,Sunday 13:00
+11,NO at CHI,NO,CHI,CHI,10.5,11.5,47.5,-112,-107,0.525,0.525,False,Sunday 13:00
+11,TEN at DAL,TEN,DAL,DAL,7.5,7.5,54.5,-113,-106,0.485,0.485,False,Sunday 13:00
+11,TB at DET,TB,DET,DET,5.5,3.5,48.5,-114,-105,0.445,0.445,False,Sunday 13:00
+11,ARI at KC,ARI,KC,KC,16.5,15.5,40.5,-110,-110,0.465,0.465,False,Sunday 13:00
+11,JAX at NYG,JAX,NYG,JAX,6.5,6.0,45.5,-110,-109,0.465,0.465,False,Sunday 16:25
+11,NYJ at LAC,NYJ,LAC,LAC,3.5,3.0,42.5,-115,-104,0.465,0.455,False,Sunday 16:05
+11,LV at DEN,LV,DEN,DEN,10.5,10.5,40.5,-111,-108,0.495,0.505,False,Sunday 16:25
+11,PIT at PHI,PIT,PHI,PIT,4.5,3.5,37.5,-105,-114,0.455,0.455,False,Sunday 13:00
+11,MIN at SF,MIN,SF,SF,3.5,3.5,46.5,-105,-114,0.485,0.485,True,Sunday 20:20
+11,CIN at WAS,CIN,WAS,CIN,4.5,6.0,54.5,-107,-112,0.56,0.555,False,Monday 20:15

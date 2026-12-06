@@ -1,7 +1,10 @@
 # Season-to-date payout simulation for choosing the Week 11 card.
+# Usage: python src/season_sim.py [mine|<json probs>] [future_edge] [n_sims] [seed] [candidate_cards.npy]
+# Inputs: data/field_week11.npz (src/field.py) and results/week11_probabilities.csv (src/probs_week.py 11)
 import numpy as np, pandas as pd, itertools, sys, json
-W='/tmp/claude-0/-home-user-Justin/bd92ee02-4857-5c71-ab61-ff408eafe9a7/scratchpad/model/'
-F=np.load(W+'field.npz'); R=pd.read_pickle(W+'probs.pkl')
+from paths import DATA, WORK, ROOT
+W=str(WORK)+'/'
+F=np.load(DATA/'field_week11.npz'); R=pd.read_csv(ROOT/'results'/'week11_probabilities.csv')
 fav=list(F['fav']); 
 # align model rows to sheet order (sheet uses JAC, LVR etc.)
 alias={'JAC':'JAX'}

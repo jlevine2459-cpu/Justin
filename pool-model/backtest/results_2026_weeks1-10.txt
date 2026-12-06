@@ -1,16 +1,39 @@
-Traceback (most recent call last):
-  File "/tmp/claude-0/-home-user-Justin/bd92ee02-4857-5c71-ab61-ff408eafe9a7/scratchpad/model/bt/eval_bt.py", line 2, in <module>
-    B=pd.read_pickle('bt_scored.pkl')
-  File "/usr/local/lib/python3.13/site-packages/pandas/io/pickle.py", line 220, in read_pickle
-    with get_handle(
-         ~~~~~~~~~~^
-        filepath_or_buffer,
-        ^^^^^^^^^^^^^^^^^^^
-    ...<3 lines>...
-        storage_options=storage_options,
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ) as handles:
-    ^
-  File "/usr/local/lib/python3.13/site-packages/pandas/io/common.py", line 939, in get_handle
-    handle = open(handle, ioargs.mode)
-FileNotFoundError: [Errno 2] No such file or directory: 'bt_scored.pkl'
+games 139 pushes 0
+                                 model  W  L  Brier  LogLoss  ExpWins@lockMkt
+  ChatGPT recorded (its probabilities) 83 56 0.2460   0.6853          75.5271
+      My method, same data ChatGPT had 80 59 0.2457   0.6845          75.2887
+        ChatGPT method, lock-time odds 82 57 0.2466   0.6865          75.6900
+Sportsbook only, lock-time (my method) 82 57 0.2470   0.6872          75.6900
+                Kalshi only, lock-time 85 54 0.2455   0.6844          75.6954
+              MY FULL MODEL, lock-time 83 56 0.2459   0.6850          75.6555
+        ChatGPT SEASON card (recorded) 83 56    NaN      NaN          75.5271
+      ChatGPT BALANCED card (recorded) 81 58    NaN      NaN          75.1153
+        ChatGPT WEEKLY card (recorded) 73 66    NaN      NaN          74.1262
+coin-flip Brier 0.25, logloss 0.6931
+      cg_season  cg_bal  my_lock  kalshi   n
+week                                        
+1             7       5        7       8  14
+2            11      11       12      12  15
+3            10      10       11      11  15
+4            10      11        9       9  15
+5             7       8        8       8  14
+6             7       6        8       7  13
+7            10      10        9       9  13
+8             6       6        6       7  13
+9             5       6        3       4  14
+10           10       8       10      10  13
+
+disagreements: 12  my record on them 6 - 6  ChatGPT 6
+ week away home  pool_home  margin cg_season  my  cg_p_home  my_lock  kalshi_lock
+    1   TB  CIN       -3.5     6.0       CIN  TB      0.504    0.497        0.505
+    1   GB  MIN       -1.5    17.0        GB MIN      0.496    0.500        0.515
+    2  IND   KC       -6.5     3.0        KC IND      0.522    0.462        0.465
+    3  HOU  IND        1.5     2.0       HOU IND      0.483    0.501        0.505
+    4  NYJ  CHI       -3.5    11.0       CHI NYJ      0.504    0.487        0.495
+    5  NYG  WAS       -3.5     0.0       WAS NYG      0.504    0.475        0.475
+    6  ARI  LAR      -12.5    -2.0       LAR ARI      0.504    0.495        0.505
+    7  DEN  ARI        4.5   -14.0       DEN ARI      0.489    0.501        0.505
+    9  HOU  LAC        5.5   -22.0       HOU LAC      0.486    0.504        0.505
+    9   LV   SF       -9.5    21.0        SF  LV      0.511    0.489        0.505
+   10  HOU  CLE        4.5     3.0       HOU CLE      0.496    0.523        0.535
+   10  PIT  CIN       -3.5    20.0       CIN PIT      0.500    0.499        0.495
