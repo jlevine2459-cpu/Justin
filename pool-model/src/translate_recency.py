@@ -1,5 +1,6 @@
 import pandas as pd, numpy as np
-W='/tmp/claude-0/-home-user-Justin/bd92ee02-4857-5c71-ab61-ff408eafe9a7/scratchpad/model/'
+from paths import WORK
+W=str(WORK)+'/'
 g=pd.read_pickle(W+'hist.pkl'); margins=np.arange(-70,71)
 def dist(tr,s,hs,half):
     age=tr.season.values.max()-tr.season.values

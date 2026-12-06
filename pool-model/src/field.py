@@ -1,7 +1,12 @@
-# Parse live standings + posted Week 11 cards (names kept in memory only; saved output is anonymous ids)
-import re,html,json,numpy as np,pandas as pd
-P='/tmp/claude-0/-home-user-Justin/bd92ee02-4857-5c71-ab61-ff408eafe9a7/scratchpad/pool/'
-W='/tmp/claude-0/-home-user-Justin/bd92ee02-4857-5c71-ab61-ff408eafe9a7/scratchpad/model/'
+"""Parse pool standings + posted cards into an anonymous field file.
+Usage: python src/field.py 11
+Input (private, never committed): private/week11/season.htm and private/week11/picks.htm,
+  saved from the pool website. Names are used only in memory.
+Output: data/field_week11.npz (win totals, tiebreak averages and pick arrays; no names)"""
+import re,html,json,sys,numpy as np,pandas as pd
+from paths import PRIVATE, DATA
+WEEK=int(sys.argv[1]) if len(sys.argv)>1 else 11
+P=str(PRIVATE/f'week{WEEK}')+'/'
 def rows(f):
     t=open(P+f,encoding='latin-1').read(); t=re.sub(r'<script.*?</script>','',t,flags=re.S|re.I)
     return [[re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>','',c))).strip() for c in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>',r,flags=re.S|re.I)] for r in re.findall(r'<tr[^>]*>(.*?)</tr>',t,flags=re.S|re.I)]
@@ -23,4 +28,4 @@ S['posted']=S.name.isin(cards)
 print('top-30 posted:',S.head(30).posted.sum(), ' unposted top-15:', S[(S.pos<=15)&~S.posted].pos.tolist())
 fav_pick=np.array([cards[n][0] if n in cards else [-1]*12 for n in S.name])
 tb=np.array([cards[n][1] if n in cards else -1 for n in S.name])
-np.savez(W+'field.npz',w=S.w.values,tbavg=S.tbavg.values,pos=S.pos.values,is_justin=(S.name=='Justin Time').values,fav_pick=fav_pick,tb=tb,fav=np.array(fav),dog=np.array(dog))
+np.savez(DATA/f'field_week{WEEK}.npz',w=S.w.values,tbavg=S.tbavg.values,pos=S.pos.values,is_justin=(S.name=='Justin Time').values,fav_pick=fav_pick,tb=tb,fav=np.array(fav),dog=np.array(dog))

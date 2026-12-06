@@ -1,5 +1,9 @@
-import pandas as pd,numpy as np
-B=pd.read_pickle('bt_scored.pkl')
+"""Print the Weeks 1-10 scorecard. Needs work/bt_scored.pkl (score_bt.py)."""
+import sys,pandas as pd,numpy as np
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent/'src'))
+from paths import WORK
+B=pd.read_pickle(WORK/'bt_scored.pkl')
 y=B.home_cov.values; push=B.push.values
 print('games',len(B),'pushes',push.sum())
 def card_from_prob(p): return np.where(p>=0.5,B.home,B.away)

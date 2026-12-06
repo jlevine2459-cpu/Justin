@@ -1,7 +1,8 @@
 # Out-of-sample test: how well do methods convert a market spread into cover probability at a DIFFERENT (pool) line?
 import pandas as pd, numpy as np
 from scipy.stats import norm
-W='/tmp/claude-0/-home-user-Justin/bd92ee02-4857-5c71-ab61-ff408eafe9a7/scratchpad/model/'
+from paths import WORK
+W=str(WORK)+'/'
 g=pd.read_pickle(W+'hist.pkl')
 margins=np.arange(-70,71)
 def kernel_dist(tr, s, t, hs, ht):
